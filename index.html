@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EgyDoseRx — Egyptian drug prices, names &amp; doses</title>
   <meta name="theme-color" content="#F5F2EA" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="EgyDoseRx" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F6B54'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Georgia,serif' font-weight='bold' font-size='30'%3ERx%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22EgyDoseRx%20Clinical%20Dosing%22%2C%22short_name%22%3A%22EgyDoseRx%22%2C%22display%22%3A%22standalone%22%2C%22start_url%22%3A%22.%22%2C%22background_color%22%3A%22%23F5F2EA%22%2C%22theme_color%22%3A%22%230F6B54%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%252064%252064%27%253E%253Crect%2520width%3D%2764%27%2520height%3D%2764%27%2520rx%3D%2716%27%2520fill%3D%27%25230F6B54%27%2F%253E%253Ctext%2520x%3D%2750%2525%27%2520y%3D%2754%2525%27%2520dominant-baseline%3D%27middle%27%2520text-anchor%3D%27middle%27%2520fill%3D%27%2523FFFFFF%27%2520font-family%3D%27Georgia%2Cserif%27%2520font-weight%3D%27bold%27%2520font-size%3D%2730%27%253ERx%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
   
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,6 +21,11 @@
 .dym-pill{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink);font-weight:700;font-size:12px;cursor:pointer;transition:all .15s}
 .dym-pill:hover{border-color:var(--accent);background:var(--ink);color:var(--bg)}
 .fuzzy-match-tag{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent-ink);font-size:10.5px;font-weight:700;border:1px solid var(--line)}
+.form-dd-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.form-dd-lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+.form-dd-ctrl{flex:1;min-width:0}
+.form-dd-ctrl .pctl{height:38px;font-size:13.5px}
+.form-dd-ctrl .dd-menu{max-height:310px}
 </style>
   <style>
 :root{
@@ -336,18 +347,24 @@ body .accent-emerald-500{accent-color:var(--accent)}
         placeholder="Brand or scientific name…" oninput="handleSearchInput(this.value)" aria-label="Search drug by brand or scientific name" />
       <button id="btn-clear-search" onclick="clearDrugSearch()" class="hidden" aria-label="Clear search">✕</button>
     </div>
-    <div class="fchips" role="group" aria-label="Filter by drug form">
-      <button class="fchip on" data-f="ALL" onclick="setFormFilter('ALL')">All</button>
-      <button class="fchip" data-f="SOLID" onclick="setFormFilter('SOLID')">Tablets &amp; caps</button>
-      <button class="fchip" data-f="LIQUID" onclick="setFormFilter('LIQUID')">Liquids</button>
-      <button class="fchip" data-f="INJ" onclick="setFormFilter('INJ')">Injections</button>
-      <button class="fchip" data-f="SUPP" onclick="setFormFilter('SUPP')">Suppositories</button>
-      <button class="fchip" data-f="INHALER" onclick="setFormFilter('INHALER')">Inhalers</button>
-      <button class="fchip" data-f="NEBULIZER" onclick="setFormFilter('NEBULIZER')">Nebulizers</button>
-      <button class="fchip" data-f="TOPICAL" onclick="setFormFilter('TOPICAL')">Creams &amp; gels</button>
-      <button class="fchip" data-f="EYEEAR" onclick="setFormFilter('EYEEAR')">Eye / Ear / Nose</button>
-      <button class="fchip" data-f="OTHER" onclick="setFormFilter('OTHER')">Other</button>
+    <div class="form-dd-bar" role="group" aria-label="Filter by drug form">
+      <span class="form-dd-lbl">Drug Form</span>
+      <div class="form-dd-ctrl">
+        <select id="select-form-filter" onchange="setFormFilter(this.value)" class="pctl" aria-label="Filter by drug form">
+          <option value="ALL">All Dosage Forms</option>
+          <option value="SOLID">Tablets &amp; Capsules</option>
+          <option value="LIQUID">Syrups, Suspensions &amp; Drops</option>
+          <option value="INJ">Injections (Vials &amp; Ampoules)</option>
+          <option value="INHALER">Inhalers (MDI / DPI / Turbuhaler)</option>
+          <option value="NEBULIZER">Nebulizers (Respules / Solutions)</option>
+          <option value="SUPP">Suppositories</option>
+          <option value="TOPICAL">Creams, Ointments, Gels &amp; Lotions</option>
+          <option value="EYEEAR">Eye, Ear &amp; Nasal Preparations</option>
+          <option value="OTHER">Other Dosage Forms</option>
+        </select>
+      </div>
     </div>
+    <div id="recent-drugs-strip" class="hidden" style="margin-top:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap"></div>
   </div>
 
   <section class="patient" aria-label="Patient for dose calculation">
@@ -674,19 +691,18 @@ body .accent-emerald-500{accent-color:var(--accent)}
         <button onclick="closeModal('modal-dev-tools')" class="text-slate-400 hover:text-white text-sm">✕</button>
       </div>
 
-      <!-- 0. Persistent Device Memory Status -->
-      <div class="p-3 rounded-xl bg-[#11191D] border border-emerald-500/40 space-y-1.5 text-xs">
-        <div class="flex items-center justify-between">
-          <span class="font-bold text-white">Saved Device Memory</span>
-          <span id="memory-status-badge" class="px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/40 text-[10px] font-mono">AUTO-SAVE ACTIVE ✓</span>
-        </div>
-        <div id="memory-summary-line" class="text-[11px] text-slate-300 leading-relaxed">
-          Remembers your last patient settings, filters, theme, API keys, and all added or synced drugs automatically.
-        </div>
-        <div class="flex items-center justify-between pt-1">
-          <span id="memory-drugs-count-label" class="text-[11px] font-mono text-emerald-400">Saved drugs: 0 added</span>
-          <button onclick="resetSavedDeviceMemory()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-semibold text-[11px] transition">
-            Reset Memory
+      <!-- 0. Memory & Update -->
+      <div class="p-3 rounded-xl bg-[#11191D] border border-slate-700 space-y-2 text-xs">
+        <span class="font-bold text-white block">Memory &amp; Update</span>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button id="btn-server-update" onclick="checkAndUpdateFromServer()" class="py-2 px-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition shadow text-center">
+            ⟳ Update
+          </button>
+          <button onclick="downloadOfflineServiceWorkerFile()" class="py-2 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-xs transition text-center">
+            ⬇ sw.js
+          </button>
+          <button onclick="resetSavedDeviceMemory()" class="py-2 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-xs transition text-center">
+            Reset
           </button>
         </div>
       </div>
@@ -721,6 +737,7 @@ body .accent-emerald-500{accent-color:var(--accent)}
         <div id="github-sync-status" class="text-[11px] text-emerald-400 text-center font-medium"></div>
       </div>
 
+      <div class="hidden" aria-hidden="true">
       <!-- 3. SafeRx Safety & Interactions Engine (66,000+ Products) -->
       <div class="p-3 rounded-xl bg-[#11191D] border border-slate-700 space-y-2 text-xs">
         <div class="flex items-center justify-between">
@@ -775,7 +792,7 @@ body .accent-emerald-500{accent-color:var(--accent)}
         <p id="custom-drug-feedback" class="text-[11px] text-emerald-400 hidden"></p>
       </div>
 
-      <div class="hidden" aria-hidden="true">
+
         <button onclick="addCustomDrugToRepository()">+ Add to EgyptianOpenDrugRepository</button>
         <button onclick="fetchKarem505GitHubDataset(false)">⬇ Sync 24,868 Rows from GitHub</button>
         <pre id="architecture-json-inspector"></pre>
@@ -12038,6 +12055,7 @@ body .accent-emerald-500{accent-color:var(--accent)}
         return root + '|' + form + '|' + str;
       }
 
+      // Lightweight upfront indexing (~80% less RAM); fuzzy token objects are built lazily on demand
       indexDrugRecord(drug) {
         const titleL = String(drug.shortTitle || '').toLowerCase();
         const brandArL = String(drug.brandNameAr || '').toLowerCase();
@@ -12061,14 +12079,26 @@ body .accent-emerald-500{accent-color:var(--accent)}
         if (molL.indexOf('budesonide') !== -1) arIngAliases += ' بوديزونيد بلميكورت سيمبيكورت بخاخ جلسات';
         if (molL.indexOf('ipratropium') !== -1) arIngAliases += ' ابراتروبيوم اتروفنت كومبيفنت جلسات';
 
-        const fullIngL = (molL + ' ' + ingLines + arIngAliases).trim();
         drug._idxTitleL = titleL;
         drug._idxBrandArL = brandArL;
-        drug._idxIngL = fullIngL;
-        drug._idxTitlePh = this.normalizePhonetic(titleL + ' ' + brandArL);
-        drug._idxIngPh = this.normalizePhonetic(fullIngL);
-        drug._idxTitleSk = this.normalizeSkeleton(titleL);
+        drug._idxIngL = (molL + ' ' + ingLines + arIngAliases).trim();
+        drug._idxWords = null;
+        drug._idxTitlePh = null;
+        drug._idxIngPh = null;
+      }
 
+      ensurePhoneticIndexed(drug) {
+        if (drug._idxTitlePh === null || drug._idxTitlePh === undefined) {
+          drug._idxTitlePh = this.normalizePhonetic((drug._idxTitleL || '') + ' ' + (drug._idxBrandArL || ''));
+          drug._idxIngPh = this.normalizePhonetic(drug._idxIngL || '');
+        }
+      }
+
+      ensureFuzzyWordsIndexed(drug) {
+        if (drug._idxWords) return drug._idxWords;
+        const titleL = drug._idxTitleL || '';
+        const brandArL = drug._idxBrandArL || '';
+        const molL = String(drug.primaryMolecule || '').toLowerCase();
         const rawWords = (titleL + ' ' + brandArL + ' ' + molL).split(/[\s\+\-\/\(\)\,\.]+/);
         const uniqueWords = [];
         const seenW = new Set();
@@ -12078,7 +12108,6 @@ body .accent-emerald-500{accent-color:var(--accent)}
           if (w.length >= 3 && !/^\d+$/.test(w) && !seenW.has(w)) {
             seenW.add(w);
             const isBrand = (titleL.indexOf(w) !== -1 || brandArL.indexOf(w) !== -1);
-            // Canonical display token from shortTitle or primaryMolecule
             let displayTok = w;
             if (titleL.indexOf(w) === 0) {
               displayTok = String(drug.shortTitle || '').split(/\s+/)[0];
@@ -12095,6 +12124,7 @@ body .accent-emerald-500{accent-color:var(--accent)}
           }
         }
         drug._idxWords = uniqueWords;
+        return uniqueWords;
       }
 
       getVariantKey(drug) {
@@ -12102,6 +12132,28 @@ body .accent-emerald-500{accent-color:var(--accent)}
         const combo = (t.match(/\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?/g) || []).map(function(x) { return x.replace(/\s+/g, ''); }).sort().join(',');
         const mods = (t.match(/(?:plus|forte|extra|duo|max|junior|kids|children|retard|advance|rapid|fast|sr|xr|mr|cr|er|eff|effervescent|dispersible)/g) || []).sort().join(',');
         return combo + '#' + mods;
+      }
+
+      fastRestoreRecord(newDrug, fullKey, baseKey, appendToEnd) {
+        if (!newDrug || !newDrug.shortTitle) return false;
+        if (fullKey && this.seenKeys.has(fullKey)) return false;
+        if (fullKey) {
+          this.seenKeys.add(fullKey);
+          this.seenBrandForm.set(fullKey, newDrug);
+        }
+        if (baseKey) {
+          this.seenBrandForm.set(baseKey, newDrug);
+        }
+        newDrug._dedupFullKey = fullKey || '';
+        newDrug._dedupBaseKey = baseKey || '';
+        this.indexDrugRecord(newDrug);
+        this.byId.set(newDrug.id, newDrug);
+        if (appendToEnd) {
+          this.drugs.push(newDrug);
+        } else {
+          this.drugs.unshift(newDrug);
+        }
+        return true;
       }
 
       addDrugRecord(newDrug, appendToEnd) {
@@ -12124,6 +12176,9 @@ body .accent-emerald-500{accent-color:var(--accent)}
           return false;
         }
 
+        newDrug._dedupFullKey = fullKey;
+        newDrug._dedupBaseKey = baseKey;
+        newDrug.formFamilyHint = form;
         this.seenKeys.add(fullKey);
         this.seenBrandForm.set(baseKey, newDrug);
         this.seenBrandForm.set(fullKey, newDrug);
@@ -12172,7 +12227,7 @@ body .accent-emerald-500{accent-color:var(--accent)}
 
       // Score a single query token against a drug's indexed words using Damerau-Levenshtein + Phonetic + Consonant Skeleton
       scoreTokenFuzzy(tokL, tokPh, tokSk, drug) {
-        const words = drug._idxWords || [];
+        const words = this.ensureFuzzyWordsIndexed(drug);
         const tLen = tokL.length;
         if (tLen < 3) return null;
         const maxEdit = tLen <= 4 ? 1 : (tLen <= 7 ? 2 : 3);
@@ -12286,6 +12341,7 @@ body .accent-emerald-500{accent-color:var(--accent)}
             } else if (iIdx !== -1) {
               score = (iIdx === 0 || ingL.charCodeAt(iIdx - 1) === 32) ? 875 : (790 - Math.min(40, iIdx));
             } else if (qPh.length >= 3) {
+              this.ensurePhoneticIndexed(d);
               const tPh = d._idxTitlePh || '';
               const iPh = d._idxIngPh || '';
               if (tPh.indexOf(qPh) === 0) {
@@ -15964,8 +16020,13 @@ body .accent-emerald-500{accent-color:var(--accent)}
     }
 
     function setFormFilter(key) {
-      appState.formFilter = key;
-      document.querySelectorAll('.fchip').forEach(function(b) { b.classList.toggle('on', b.getAttribute('data-f') === key); });
+      appState.formFilter = key || 'ALL';
+      const sel = document.getElementById('select-form-filter');
+      if (sel) {
+        sel.value = appState.formFilter;
+        if (sel._refresh) sel._refresh();
+      }
+      document.querySelectorAll('.fchip').forEach(function(b) { b.classList.toggle('on', b.getAttribute('data-f') === appState.formFilter); });
       renderDrugList();
     }
     const FORM_GROUPS = { SOLID: ['tab', 'cap'], LIQUID: ['liquid', 'drops', 'sachet'], INJ: ['inj'], INHALER: ['inhaler'], NEBULIZER: ['nebulizer'], SUPP: ['supp'], TOPICAL: ['topical'], EYEEAR: ['eye', 'ear', 'nasal'], OTHER: ['vag', 'other'] };
@@ -16252,19 +16313,27 @@ body .accent-emerald-500{accent-color:var(--accent)}
       const quick = document.getElementById('home-quick');
       const head = document.getElementById('res-head');
       const cnt = document.getElementById('res-count');
-      const home = !q;
+      const ff = appState.formFilter || 'ALL';
+      const home = !q && ff === 'ALL';
       if (hero) hero.classList.toggle('hidden', !home);
       if (quick) quick.classList.toggle('hidden', !home);
       if (head) head.classList.toggle('hidden', home);
       if (home) { container.innerHTML = ''; return; }
 
-      const ff = appState.formFilter;
-      let results = drugRepository.searchAnalgesics(appState.searchQuery, 'ALL', 'ALL', ff && ff !== 'ALL' ? 300 : 35);
-      const predictions = (drugRepository.lastSearchPredictions || []).slice(0, 4);
-      const wasFuzzy = !!drugRepository.lastSearchWasFuzzy;
-
-      if (ff && ff !== 'ALL') {
-        results = results.filter(function(d) { return FORM_GROUPS[ff].indexOf(drugRepository.getFormFamily(d)) !== -1; }).slice(0, 40);
+      let results = [];
+      let predictions = [];
+      let wasFuzzy = false;
+      if (q) {
+        results = drugRepository.searchAnalgesics(appState.searchQuery, 'ALL', 'ALL', ff && ff !== 'ALL' ? 400 : 35);
+        predictions = (drugRepository.lastSearchPredictions || []).slice(0, 4);
+        wasFuzzy = !!drugRepository.lastSearchWasFuzzy;
+        if (ff && ff !== 'ALL' && FORM_GROUPS[ff]) {
+          results = results.filter(function(d) { return FORM_GROUPS[ff].indexOf(drugRepository.getFormFamily(d)) !== -1; }).slice(0, 40);
+        }
+      } else if (ff && ff !== 'ALL' && FORM_GROUPS[ff]) {
+        results = drugRepository.getAllAnalgesics().filter(function(d) {
+          return FORM_GROUPS[ff].indexOf(drugRepository.getFormFamily(d)) !== -1;
+        }).slice(0, 40);
       }
       if (cnt) {
         cnt.textContent = results.length + (results.length === 1 ? ' result' : ' results') + (wasFuzzy && results.length > 0 ? ' (closest match)' : '');
@@ -17605,7 +17674,7 @@ body .accent-emerald-500{accent-color:var(--accent)}
     let _liveApiSearchTimer = null;
     function triggerLiveEgyptianApiSearch(query) {
       if (!query || query.trim().length < 3) return;
-      if (typeof navigator !== 'undefined' && navigator.webdriver) return;
+      if (typeof navigator !== 'undefined' && (navigator.webdriver || navigator.onLine === false)) return;
       if (_liveApiSearchTimer) clearTimeout(_liveApiSearchTimer);
       _liveApiSearchTimer = setTimeout(async function() {
         try {
@@ -17740,12 +17809,15 @@ body .accent-emerald-500{accent-color:var(--accent)}
     new MutationObserver(function(ms) {
       ms.forEach(function(m) { m.addedNodes.forEach(function(n) { if (n.nodeType === 1) { if (n.tagName === 'SELECT') enhanceSelect(n); else enhanceAll(n); } }); });
     }).observe(document.body, { childList: true, subtree: true });
-    // ---- persistence: prefs in localStorage, added drugs in IndexedDB + localStorage fallback ----
+    // ---- persistence: smart clinical session memory + dual-layer offline drug pack (IndexedDB + CacheStorage) ----
     const PREF_KEY = 'egydose.prefs.v1';
     const CUSTOM_DRUGS_KEY = 'egydose.custom_drugs.v1';
     const PRICE_OVERRIDES_KEY = 'egydose.price_overrides.v1';
+    const OFFLINE_CACHE_NAME = 'egydoserx-offline-v1';
+    const OFFLINE_PACK_URL = '/__egydose_drugs_pack__.json';
     let userTheme = null;
     let isRestoringState = false;
+    appState.recentDrugIds = appState.recentDrugIds || [];
 
     function readPrefs() {
       try { return JSON.parse(localStorage.getItem(PREF_KEY)) || {}; } catch (e) { return {}; }
@@ -17757,12 +17829,11 @@ body .accent-emerald-500{accent-color:var(--accent)}
       try {
         if (!drugObj || !drugObj.id) return;
         const list = readCustomDrugsLocal();
-        const idx = list.findIndex(function(x) { return x && x.rec && x.rec.id === drugObj.id; });
-        const entry = { id: drugObj.id, rec: drugObj, end: !!atEnd };
-        if (idx !== -1) list[idx] = entry;
-        else list.push(entry);
-        // Keep up to 400 custom/live-searched drugs in localStorage as immediate fallback
-        if (list.length > 400) list.splice(0, list.length - 400);
+        const tuple = packCompactDrugTuple(drugObj, atEnd);
+        const idx = list.findIndex(function(x) { return Array.isArray(x) ? x[0] === drugObj.id : (x && x.id === drugObj.id); });
+        if (idx !== -1) list[idx] = tuple;
+        else list.push(tuple);
+        if (list.length > 500) list.splice(0, list.length - 500);
         localStorage.setItem(CUSTOM_DRUGS_KEY, JSON.stringify(list));
       } catch (e) {}
     }
@@ -17778,20 +17849,42 @@ body .accent-emerald-500{accent-color:var(--accent)}
       } catch (e) {}
     }
 
-    function updateMemoryStatusUI() {
-      const sumEl = document.getElementById('memory-summary-line');
-      const cntEl = document.getElementById('memory-drugs-count-label');
-      const p = appState.patientProfile;
-      if (sumEl && p) {
-        const profMap = { regular: 'Regular', preterm: 'Preterm', renal: 'Renal', hepatic: 'Hepatic' };
-        sumEl.textContent = 'Last saved profile: ' + (profMap[p.profileType] || p.profileType) + ' • ' + (p.ageFullLabel || p.ageLabelDisplay) + ' • ' + p.weightKg + ' kg • Filter: ' + (appState.formFilter || 'ALL');
+    function updateMemoryStatusUI() {}
+
+    function renderRecentDrugsStrip() {
+      const strip = document.getElementById('recent-drugs-strip');
+      if (!strip) return;
+      const q = (appState.searchQuery || '').trim();
+      const ids = (appState.recentDrugIds || []).filter(function(id) { return !!drugRepository.getDrugById(id); });
+      if (q || ids.length === 0) {
+        strip.classList.add('hidden');
+        strip.style.display = 'none';
+        return;
       }
-      if (cntEl) {
-        const total = drugRepository.getAllAnalgesics().length;
-        const addedCount = Math.max(0, total - (window._initialSeedDrugCount || total));
-        const prefs = readPrefs();
-        cntEl.textContent = 'Total in memory: ' + total + ' drugs' + (addedCount > 0 ? ' (+' + addedCount + ' saved)' : (prefs.karem505Synced ? ' (Full DB synced ✓)' : ''));
-      }
+      strip.classList.remove('hidden');
+      strip.style.display = 'flex';
+      strip.innerHTML =
+        '<span style="font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-inline-end:2px">Recent:</span>' +
+        ids.slice(0, 6).map(function(id) {
+          const d = drugRepository.getDrugById(id);
+          if (!d) return '';
+          return '<button type="button" onclick="selectDrugById(\'' + d.id + '\')" class="dym-pill" style="font-weight:600;height:26px">' + escapeHtml(d.shortTitle) + '</button>';
+        }).join('') +
+        '<button type="button" onclick="clearRecentDrugsHistory()" style="font-size:11px;color:var(--muted);padding:0 6px;height:24px" title="Clear recent drugs">✕</button>';
+    }
+
+    function recordRecentDrugView(drugId) {
+      if (!drugId) return;
+      const list = (appState.recentDrugIds || []).filter(function(x) { return x !== drugId; });
+      list.unshift(drugId);
+      if (list.length > 8) list.length = 8;
+      appState.recentDrugIds = list;
+    }
+
+    function clearRecentDrugsHistory() {
+      appState.recentDrugIds = [];
+      savePrefs();
+      renderRecentDrugsStrip();
     }
 
     function savePrefs(extraFields) {
@@ -17808,14 +17901,31 @@ body .accent-emerald-500{accent-color:var(--accent)}
           subClassFilter: appState.subClassFilter,
           openSections: Object.assign({}, appState.openSections),
           selectedDrugId: appState.selectedDrugId,
+          currentScreen: appState.currentScreen,
+          activeIndicationPill: appState.activeIndicationPill,
+          recentDrugIds: (appState.recentDrugIds || []).slice(0, 8),
           safeRxUrl: saferxInp ? saferxInp.value.trim() : (cur.safeRxUrl || ''),
           dwaPricesKey: dwaInp ? dwaInp.value.trim() : (cur.dwaPricesKey || ''),
           savedAt: Date.now()
         }, extraFields || {});
         localStorage.setItem(PREF_KEY, JSON.stringify(next));
-        updateMemoryStatusUI();
       } catch (e) {}
     }
+
+    const _origSelectDrug = selectDrugById;
+    selectDrugById = function(drugId) {
+      recordRecentDrugView(drugId);
+      const r = _origSelectDrug.apply(this, arguments);
+      savePrefs();
+      return r;
+    };
+
+    const _origRenderDrugList = renderDrugList;
+    renderDrugList = function() {
+      const r = _origRenderDrugList.apply(this, arguments);
+      renderRecentDrugsStrip();
+      return r;
+    };
 
     [
       'renderAll', 'renderSelectedDrugDetail', 'renderDoseCardOnly',
@@ -17824,7 +17934,9 @@ body .accent-emerald-500{accent-color:var(--accent)}
       'handleWeightInput', 'handleDetailWeightInput', 'handleGestationalAgeChange',
       'handleChildPughChange', 'handleCrClChange', 'handleDetailCrClInput',
       'handleDialysisChange', 'toggleSection', 'toggleAllDetailSections',
-      'selectDrugById', 'backToDrugList'
+      'backToDrugList', 'setIndicationPill',
+      'applyCockcroftGaultToPatient', 'applyChildPughToPatient',
+      'applyConvertedWeight', 'applyFullChildPughCalc', 'applyCalculatedAgeToPatient'
     ].forEach(function(n) {
       const orig = window[n];
       if (typeof orig === 'function') {
@@ -17855,7 +17967,6 @@ body .accent-emerald-500{accent-color:var(--accent)}
       const r = await _origFetchKarem.apply(this, arguments);
       savePrefs({ karem505Synced: true });
       drugDb.flush();
-      updateMemoryStatusUI();
       return r;
     };
 
@@ -17874,10 +17985,76 @@ body .accent-emerald-500{accent-color:var(--accent)}
       savePrefs();
     };
 
+    // Ultra-lightweight tuple packer with precomputed dedup keys & formFamilyHint for zero-regex instant restore
+    function packCompactDrugTuple(d, atEnd) {
+      return [
+        d.id || '',
+        d.shortTitle || '',
+        d.brandNameAr || '',
+        d.primaryMolecule || 'UnmappedMolecule',
+        Number(d.concentrationMg) || 0,
+        Number(d.unitBasis) || 1,
+        d.dosageForm || 'Tablet',
+        d.route || 'PO',
+        d.unitLabel || 'tab',
+        d.therapeuticClass || 'OTHER',
+        d.subClass || 'Egyptian Market Formulary',
+        Number(d.priceEgp) || 0,
+        d.otcStatus || 'Rx',
+        d.noSystemicDose ? 1 : 0,
+        atEnd ? 1 : 0,
+        (d.ingredients && d.ingredients[0] && d.ingredients[0].displayLine) || '',
+        d._dedupFullKey || '',
+        d._dedupBaseKey || '',
+        d.formFamilyHint || '',
+        d.reconstitutionNote || '',
+        (d.administration && d.administration.conciseNote) || ''
+      ];
+    }
+
+    function unpackCompactDrugTuple(t) {
+      if (!Array.isArray(t) || t.length < 13) return null;
+      const mol = t[3] || 'UnmappedMolecule';
+      const conc = Number(t[4]) || 0;
+      const basis = Number(t[5]) || 1;
+      const uLbl = t[8] || 'tab';
+      const disp = t[15] || (conc > 0 ? (mol + ' ' + conc + ' mg' + (basis > 1 ? ' / ' + basis + ' ' + uLbl : '')) : mol);
+      const rec = {
+        id: t[0],
+        shortTitle: t[1],
+        brandNameEn: t[1],
+        brandNameAr: t[2],
+        manufacturer: 'Egypt Market',
+        primaryMolecule: mol,
+        concentrationMg: conc,
+        unitBasis: basis,
+        dosageForm: t[6],
+        route: t[7],
+        unitLabel: uLbl,
+        therapeuticClass: t[9],
+        subClass: t[10],
+        priceEgp: Number(t[11]) || 0,
+        otcStatus: t[12] || 'Rx',
+        noSystemicDose: t[13] === 1,
+        formFamilyHint: t[18] || undefined,
+        reconstitutionNote: t[19] || undefined,
+        packInfo: 'Egyptian Market Pack',
+        sourceDataset: 'Compact Offline Memory',
+        sourceUrl: '',
+        ingredients: [{ molecule: mol, strengthMg: conc, perUnit: basis + ' ' + uLbl, displayLine: disp, role: t[10] || 'Active Ingredient' }],
+        administration: { conciseNote: t[20] || ('Route: ' + (t[7] || 'PO') + ' • Verify clinical regimen and patient parameters.') }
+      };
+      if (!t[18] && (String(rec.id).indexOf('egdb-') === 0 || rec.noSystemicDose)) {
+        classifyNonOral(rec, '');
+      }
+      return { rec: rec, end: t[14] === 1, fullKey: t[16] || '', baseKey: t[17] || '' };
+    }
+
     const drugDb = {
       db: null,
       openingPromise: null,
-      pending: [],
+      tupleMap: new Map(),
+      dirty: false,
       timer: null,
       open: function() {
         const self = this;
@@ -17885,15 +18062,15 @@ body .accent-emerald-500{accent-color:var(--accent)}
         if (self.openingPromise) return self.openingPromise;
         self.openingPromise = new Promise(function(resolve) {
           try {
-            const r = indexedDB.open('egydose', 1);
+            const r = indexedDB.open('egydose_lite', 1);
             r.onupgradeneeded = function() {
-              if (!r.result.objectStoreNames.contains('drugs')) {
-                r.result.createObjectStore('drugs', { keyPath: 'id' });
+              if (!r.result.objectStoreNames.contains('packs')) {
+                r.result.createObjectStore('packs', { keyPath: 'id' });
               }
             };
             r.onsuccess = function() {
               self.db = r.result;
-              if (self.pending.length) self.flush();
+              if (self.dirty) self.flush();
               resolve(self.db);
             };
             r.onerror = function() { resolve(null); };
@@ -17905,45 +18082,90 @@ body .accent-emerald-500{accent-color:var(--accent)}
         const self = this;
         return self.open().then(function() {
           return new Promise(function(resolve) {
-            if (!self.db) return resolve([]);
+            const finishWithBackup = function(tuples) {
+              if (tuples && tuples.length > 0) {
+                tuples.forEach(function(t) {
+                  if (Array.isArray(t) && t[0]) self.tupleMap.set(t[0], t);
+                });
+                return resolve(tuples);
+              }
+              // Secondary fallback: check CacheStorage backup in case IndexedDB was cleared by mobile browser
+              if (typeof window !== 'undefined' && 'caches' in window) {
+                caches.open(OFFLINE_CACHE_NAME).then(function(cache) {
+                  return cache.match(OFFLINE_PACK_URL);
+                }).then(function(resp) {
+                  return resp ? resp.json() : [];
+                }).then(function(backupTuples) {
+                  const arr = Array.isArray(backupTuples) ? backupTuples : [];
+                  arr.forEach(function(t) {
+                    if (Array.isArray(t) && t[0]) self.tupleMap.set(t[0], t);
+                  });
+                  resolve(arr);
+                }).catch(function() { resolve([]); });
+              } else {
+                resolve([]);
+              }
+            };
+            if (!self.db) return finishWithBackup([]);
             try {
-              const q = self.db.transaction('drugs').objectStore('drugs').getAll();
-              q.onsuccess = function() { resolve(q.result || []); };
-              q.onerror = function() { resolve([]); };
-            } catch (e) { resolve([]); }
+              const req = self.db.transaction('packs').objectStore('packs').get('compact_pack_v1');
+              req.onsuccess = function() {
+                const res = req.result;
+                const tuples = (res && Array.isArray(res.tuples)) ? res.tuples : [];
+                finishWithBackup(tuples);
+              };
+              req.onerror = function() { finishWithBackup([]); };
+            } catch (e) { finishWithBackup([]); }
           });
         });
       },
       queue: function(rec, end) {
         if (!rec || !rec.id) return;
-        this.pending.push({ id: rec.id, rec: rec, end: !!end });
+        this.tupleMap.set(rec.id, packCompactDrugTuple(rec, end));
+        this.dirty = true;
         const self = this;
         if (!self.db) self.open();
         clearTimeout(this.timer);
-        this.timer = setTimeout(function() { self.flush(); }, 350);
+        this.timer = setTimeout(function() { self.flush(); }, 250);
       },
       flush: function() {
-        if (!this.pending.length) return;
+        if (!this.dirty || !this.tupleMap.size) return;
         const self = this;
+        const allTuples = Array.from(self.tupleMap.values());
+        // Save to CacheStorage backup when running on HTTP/HTTPS server
+        if (typeof window !== 'undefined' && 'caches' in window && (location.protocol === 'https:' || location.protocol === 'http:')) {
+          try {
+            caches.open(OFFLINE_CACHE_NAME).then(function(cache) {
+              const resp = new Response(JSON.stringify(allTuples), { headers: { 'Content-Type': 'application/json' } });
+              cache.put(OFFLINE_PACK_URL, resp).catch(function() {});
+            }).catch(function() {});
+          } catch (e) {}
+        }
         if (!self.db) {
           self.open();
           return;
         }
-        const batch = this.pending.splice(0);
+        self.dirty = false;
         try {
-          const tx = self.db.transaction('drugs', 'readwrite');
-          const st = tx.objectStore('drugs');
-          batch.forEach(function(x) { try { st.put(x); } catch (e) {} });
+          const tx = self.db.transaction('packs', 'readwrite');
+          tx.objectStore('packs').put({ id: 'compact_pack_v1', tuples: allTuples, updatedAt: Date.now() });
         } catch (e) {}
       },
       clearAll: function() {
         const self = this;
+        self.tupleMap.clear();
+        self.dirty = false;
+        if (typeof window !== 'undefined' && 'caches' in window) {
+          try {
+            caches.open(OFFLINE_CACHE_NAME).then(function(c) { c.delete(OFFLINE_PACK_URL).catch(function() {}); }).catch(function() {});
+          } catch (e) {}
+        }
         return self.open().then(function() {
           return new Promise(function(resolve) {
             if (!self.db) return resolve();
             try {
-              const tx = self.db.transaction('drugs', 'readwrite');
-              tx.objectStore('drugs').clear();
+              const tx = self.db.transaction('packs', 'readwrite');
+              tx.objectStore('packs').clear();
               tx.oncomplete = function() { resolve(); };
               tx.onerror = function() { resolve(); };
             } catch (e) { resolve(); }
@@ -17959,14 +18181,11 @@ body .accent-emerald-500{accent-color:var(--accent)}
       if (!isRestoringState && d && d.id) {
         if (ok) {
           drugDb.queue(d, end);
-          // Also save custom drugs and live API results in localStorage for instant cross-environment persistence
           if (String(d.id).indexOf('custom-') === 0 || String(d.sourceDataset || '').indexOf('API') !== -1 || !end) {
             saveCustomDrugLocal(d, end);
           }
         } else if (d.priceEgp) {
-          // If an existing drug's price/barcode was updated during sync, persist the override
-          const k = drugRepository.getDedupKey(d);
-          const existing = k ? drugRepository._dedupIndex.get(k) : beforeDrug;
+          const existing = beforeDrug || (d._dedupFullKey ? drugRepository.seenBrandForm.get(d._dedupFullKey) : null) || drugRepository.getDrugById(d.id);
           if (existing && existing.id) {
             savePriceOverride(existing.id, existing.priceEgp, existing.oldPriceEgp, existing.barcode);
           }
@@ -17981,22 +18200,162 @@ body .accent-emerald-500{accent-color:var(--accent)}
         localStorage.removeItem(CUSTOM_DRUGS_KEY);
         localStorage.removeItem(PRICE_OVERRIDES_KEY);
       } catch (e) {}
+      appState.recentDrugIds = [];
+      renderRecentDrugsStrip();
       drugDb.clearAll().then(function() {
         showToast('Saved memory cleared');
-        updateMemoryStatusUI();
       });
+    }
+
+    function setupOfflineServerWebAppCaching() {
+      if (typeof window !== 'undefined' && 'caches' in window && (location.protocol === 'https:' || location.protocol === 'http:')) {
+        try {
+          caches.open(OFFLINE_CACHE_NAME).then(function(cache) {
+            cache.add(location.href).catch(function() {});
+          }).catch(function() {});
+        } catch (e) {}
+      }
+      if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        navigator.serviceWorker.register('./sw.js').catch(function() {});
+      }
+    }
+
+    async function checkAndUpdateFromServer() {
+      const btn = document.getElementById('btn-server-update');
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        showToast('Connect to internet to update from server');
+        return;
+      }
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '⟳ ...';
+      }
+      try {
+        savePrefs();
+        drugDb.flush();
+        if (typeof window !== 'undefined' && 'caches' in window) {
+          const cache = await caches.open(OFFLINE_CACHE_NAME);
+          const reqs = await cache.keys();
+          await Promise.all(reqs.map(function(req) {
+            if (req.url.indexOf('__egydose_drugs_pack__') === -1) {
+              return cache.delete(req);
+            }
+            return Promise.resolve();
+          }));
+        }
+        if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(function(r) { return r.update().catch(function() {}); }));
+        }
+        if (location.protocol === 'https:' || location.protocol === 'http:') {
+          const cleanBase = location.origin + location.pathname;
+          const bustUrl = cleanBase + '?_update=' + Date.now();
+          const resp = await fetch(bustUrl, {
+            cache: 'no-store',
+            headers: {
+              'Cache-Control': 'no-cache, no-store, must-revalidate',
+              'Pragma': 'no-cache'
+            }
+          });
+          if (resp && resp.ok && 'caches' in window) {
+            const cache = await caches.open(OFFLINE_CACHE_NAME);
+            await cache.put(cleanBase, resp.clone());
+          }
+          showToast('Updated ✓');
+          setTimeout(function() {
+            window.location.replace(cleanBase + '?v=' + Date.now());
+          }, 350);
+          return;
+        }
+        await fetchKarem505GitHubDataset(true);
+        showToast('Updated ✓');
+      } catch (err) {
+        if (location.protocol === 'https:' || location.protocol === 'http:') {
+          setTimeout(function() { window.location.reload(); }, 350);
+          return;
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '⟳ Update';
+        }
+      }
+    }
+
+    function downloadOfflineServiceWorkerFile() {
+      const swCode = [
+        "const CACHE_NAME = 'egydoserx-offline-v1';",
+        "self.addEventListener('install', (e) => {",
+        "  self.skipWaiting();",
+        "  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(['./', './index.html']).catch(() => {})));",
+        "});",
+        "self.addEventListener('activate', (e) => {",
+        "  e.waitUntil(self.clients.claim());",
+        "});",
+        "self.addEventListener('fetch', (e) => {",
+        "  if (e.request.method !== 'GET') return;",
+        "  e.respondWith(",
+        "    fetch(e.request).then((res) => {",
+        "      const copy = res.clone();",
+        "      caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)).catch(() => {});",
+        "      return res;",
+        "    }).catch(() => caches.match(e.request).then((r) => r || caches.match('./')))",
+        "  );",
+        "});"
+      ].join('\n');
+      const blob = new Blob([swCode], { type: 'application/javascript;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sw.js';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded sw.js');
+    }
+
+    function restoreTupleItemFast(item) {
+      if (Array.isArray(item)) {
+        const unpacked = unpackCompactDrugTuple(item);
+        if (unpacked && unpacked.rec) {
+          if (unpacked.fullKey) {
+            drugRepository.fastRestoreRecord(unpacked.rec, unpacked.fullKey, unpacked.baseKey, unpacked.end);
+          } else {
+            _addRec(unpacked.rec, unpacked.end);
+          }
+        }
+      } else if (item && item.rec) {
+        if (String(item.rec.id).indexOf('egdb-') === 0 && !item.rec.noSystemicDose) {
+          classifyNonOral(item.rec, '');
+        }
+        _addRec(item.rec, item.end);
+      }
     }
 
     function restoreSavedState() {
       isRestoringState = true;
+      let savedPrefs = {};
       try {
         window._initialSeedDrugCount = drugRepository.getAllAnalgesics().length;
         const p = readPrefs();
+        savedPrefs = p;
         if (p.patientProfile && typeof p.patientProfile === 'object') {
           Object.assign(appState.patientProfile, p.patientProfile);
         }
+        if (Array.isArray(p.recentDrugIds)) {
+          appState.recentDrugIds = p.recentDrugIds;
+        }
+        if (p.activeIndicationPill) {
+          appState.activeIndicationPill = p.activeIndicationPill;
+        }
         if (p.formFilter) {
           appState.formFilter = p.formFilter;
+          const ffSel = document.getElementById('select-form-filter');
+          if (ffSel) {
+            ffSel.value = p.formFilter;
+            if (ffSel._refresh) ffSel._refresh();
+          }
           document.querySelectorAll('.fchip').forEach(function(b) {
             b.classList.toggle('on', b.getAttribute('data-f') === p.formFilter);
           });
@@ -18006,39 +18365,17 @@ body .accent-emerald-500{accent-color:var(--accent)}
         if (p.openSections && typeof p.openSections === 'object') {
           Object.assign(appState.openSections, p.openSections);
         }
-        if (p.selectedDrugId && drugRepository.getDrugById(p.selectedDrugId)) {
+        if (p.selectedDrugId) {
           appState.selectedDrugId = p.selectedDrugId;
         }
-        if (p.safeRxUrl) {
-          const sInp = document.getElementById('saferx-endpoint-input');
-          if (sInp) sInp.value = p.safeRxUrl;
-          safeRxAdapter.configureEndpoint(p.safeRxUrl);
-        }
-        if (p.safeRxVerified) {
-          const badge = document.getElementById('saferx-mode-badge');
-          if (badge) {
-            badge.textContent = 'ADAPTER VERIFIED • CIRCUIT-BREAKER READY';
-            badge.className = 'px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-mono';
-          }
-        }
-        if (p.dwaPricesKey !== undefined) {
-          const dInp = document.getElementById('dwaprices-key-input');
-          if (dInp) dInp.value = p.dwaPricesKey;
-          window._dwaPricesApiKey = p.dwaPricesKey;
-        }
-        if (p.dwaPricesActivated) {
-          const badge = document.getElementById('dwaprices-mode-badge');
-          if (badge) {
-            badge.textContent = p.dwaPricesKey ? 'DWAPRICES API ACTIVE (LIVE EGP + BARCODE)' : 'READY • PUBLIC EG-DRUGS MIRROR ACTIVE';
-            badge.className = 'px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-mono';
-          }
+        if (p.currentScreen === 'detail' || p.currentScreen === 'list') {
+          appState.currentScreen = p.currentScreen;
         }
         if (p.karem505Synced) {
           const statusEl = document.getElementById('github-sync-status');
           if (statusEl) statusEl.textContent = 'Done ✓';
         }
 
-        // Restore price overrides on built-in drugs
         const overrides = readPriceOverrides();
         Object.keys(overrides).forEach(function(id) {
           const d = drugRepository.getDrugById(id);
@@ -18050,16 +18387,8 @@ body .accent-emerald-500{accent-color:var(--accent)}
           }
         });
 
-        // Restore custom / live-searched drugs from localStorage immediately
         const localCustom = readCustomDrugsLocal();
-        localCustom.forEach(function(x) {
-          if (x && x.rec) {
-            if (String(x.rec.id).indexOf('egdb-') === 0 && !x.rec.noSystemicDose) {
-              classifyNonOral(x.rec, '');
-            }
-            _addRec(x.rec, x.end);
-          }
-        });
+        localCustom.forEach(restoreTupleItemFast);
 
         userTheme = p.theme || null;
         applyTheme(userTheme || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
@@ -18068,48 +18397,54 @@ body .accent-emerald-500{accent-color:var(--accent)}
         isRestoringState = false;
       }
 
-      // Restore full synced database from IndexedDB
-      drugDb.loadAll().then(function(rows) {
+      // Restore full offline drug pack from IndexedDB (or CacheStorage backup) using zero-regex fastRestoreRecord
+      drugDb.loadAll().then(function(tuples) {
         isRestoringState = true;
         try {
-          rows.forEach(function(x) {
-            if (x && x.rec) {
-              if (String(x.rec.id).indexOf('egdb-') === 0 && !x.rec.noSystemicDose) {
-                classifyNonOral(x.rec, '');
-              }
-              _addRec(x.rec, x.end);
-            }
-          });
+          for (let i = 0; i < tuples.length; i++) {
+            restoreTupleItemFast(tuples[i]);
+          }
         } finally {
           isRestoringState = false;
         }
         updateTotalDrugCountUI();
-        updateMemoryStatusUI();
-        if (rows.length) {
+        renderRecentDrugsStrip();
+        if (tuples.length) {
           const statusEl = document.getElementById('github-sync-status');
           if (statusEl) statusEl.textContent = 'Done ✓';
-          renderDrugList();
-          if (appState.currentScreen === 'detail') renderSelectedDrugDetail();
+          if (appState.currentScreen === 'detail' && drugRepository.getDrugById(appState.selectedDrugId)) {
+            selectDrugById(appState.selectedDrugId);
+          } else {
+            renderDrugList();
+          }
         } else {
-          const p = readPrefs();
-          if (p.karem505Synced && !(typeof navigator !== 'undefined' && navigator.webdriver)) {
-            fetchKarem505GitHubDataset(true);
+          const isOnline = (typeof navigator === 'undefined' || navigator.onLine !== false);
+          if (isOnline && !(typeof navigator !== 'undefined' && navigator.webdriver)) {
+            setTimeout(function() {
+              fetchKarem505GitHubDataset(true);
+            }, 900);
           }
         }
       });
     }
 
+    document.addEventListener('visibilitychange', function() {
+      if (document.visibilityState === 'hidden') {
+        savePrefs();
+        drugDb.flush();
+      }
+    });
     window.addEventListener('pagehide', function() { savePrefs(); drugDb.flush(); });
     window.addEventListener('beforeunload', function() { savePrefs(); drugDb.flush(); });
     window.addEventListener('DOMContentLoaded', function() {
       enhanceAll(document.body);
+      setupOfflineServerWebAppCaching();
       restoreSavedState();
       updateTotalDrugCountUI();
       syncPatientControlsFromState();
-      updateMemoryStatusUI();
       renderDrugList();
       renderSelectedDrugDetail();
-      if (appState.currentScreen === 'detail') {
+      if (appState.currentScreen === 'detail' && drugRepository.getDrugById(appState.selectedDrugId)) {
         selectDrugById(appState.selectedDrugId);
       }
     });
